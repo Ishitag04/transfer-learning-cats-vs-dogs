@@ -119,4 +119,4 @@ pip install -r requirements.txt
 
 ## Blog post
 
-*(link here once live)*
+*(https://dev.to/ishita_garg/i-compared-3-ways-to-do-transfer-learning-heres-what-actually-reduced-overfitting-3m2g)*
