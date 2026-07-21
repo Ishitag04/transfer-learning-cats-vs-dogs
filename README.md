@@ -30,29 +30,63 @@ transfer learning helps when data is limited.
 ## Training curves
 
 ### 1. Baseline CNN
-Accuracy 87% train / 76% val — a visible gap between train and validation
-curves shows the model overfitting despite dropout and batch norm.
 
-<img src="images/1_baseline_accuracy.png" width="420"> <img src="images/1_baseline_loss.png" width="420">
+**Without regularization** (for comparison): 99% train / 78% val, with
+validation loss climbing past 1.3 — a clear overfitting signature.
+
+<table>
+<tr>
+<td><img src="images/0_unregularized_accuracy.png" width="400"></td>
+<td><img src="images/0_unregularized_loss.png" width="400"></td>
+</tr>
+</table>
+
+**With dropout + batch normalization applied:** 87% train / 76% val.
+Overfitting is noticeably reduced — the train-val gap shrinks and
+validation loss stays controlled instead of diverging. This regularized
+version is used as the baseline for comparison against transfer learning
+below.
+
+<table>
+<tr>
+<td><img src="images/1_baseline_accuracy.png" width="400"></td>
+<td><img src="images/1_baseline_loss.png" width="400"></td>
+</tr>
+</table>
 
 ### 2. VGG16 Feature Extraction
-Accuracy jumps to 98% train / 89% val — much stronger performance from
-pretrained features, but the train-val gap widens.
+98% train / 89% val — a large jump from pretrained features, but the
+train-val gap widens compared to the baseline.
 
-<img src="images/2_feature_extraction_accuracy.png" width="420"> <img src="images/2_feature_extraction_loss.png" width="420">
+<table>
+<tr>
+<td><img src="images/2_feature_extraction_accuracy.png" width="400"></td>
+<td><img src="images/2_feature_extraction_loss.png" width="400"></td>
+</tr>
+</table>
 
 ### 3. Feature Extraction + Data Augmentation
 93% train / 92% val — train accuracy is actually *lower* here, but the
 train-val gap nearly disappears. This was the most interesting result:
 augmentation traded a bit of memorization for real generalization.
 
-<img src="images/3_augmentation_accuracy.png" width="420"> <img src="images/3_augmentation_loss.png" width="420">
+<table>
+<tr>
+<td><img src="images/3_augmentation_accuracy.png" width="400"></td>
+<td><img src="images/3_augmentation_loss.png" width="400"></td>
+</tr>
+</table>
 
 ### 4. Fine-tuning (block5 unfrozen)
 99% train / 95% val — the best result overall, achieved by fine-tuning
 only after the dense head was already well-trained.
 
-<img src="images/4_finetuning_accuracy.png" width="420"> <img src="images/4_finetuning_loss.png" width="420">
+<table>
+<tr>
+<td><img src="images/4_finetuning_accuracy.png" width="400"></td>
+<td><img src="images/4_finetuning_loss.png" width="400"></td>
+</tr>
+</table>
 
 ## Key learning
 
